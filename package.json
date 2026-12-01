@@ -1,6 +1,6 @@
 {
   "name": "findort",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Geocoding and address autocomplete on OpenStreetMap. Tiny client plus <findort-search> Web Component.",
   "type": "module",
   "main": "./src/findort.js",
@@ -38,7 +38,7 @@
     "swiss",
     "switzerland"
   ],
-  "homepage": "https://findort.com",
+  "homepage": "https://findort.ch",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Findort/findort-js.git"
@@ -46,7 +46,7 @@
   "bugs": {
     "url": "https://github.com/Findort/findort-js/issues"
   },
-  "author": "Kramer Multimedia Solutions (https://findort.com)",
+  "author": "Kramer Multimedia Solutions (https://findort.ch)",
   "license": "MIT",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
