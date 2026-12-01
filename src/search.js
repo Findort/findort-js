@@ -1,6 +1,6 @@
 // <findort-search>: an address/place search field. Framework-free Web Component.
 //
-//   <script type="module" src="https://api.findort.com/sdk/v1/search.js"></script>
+//   <script type="module" src="https://api.findort.ch/sdk/v1/search.js"></script>
 //   <findort-search key="pk_…" country="ch" lang="de" name="address"></findort-search>
 //
 //   el.addEventListener('findort-select', (e) => console.log(e.detail.place));

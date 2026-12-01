@@ -1,9 +1,9 @@
 // Findort JavaScript client. Works in browsers, Node 18+, Deno and Bun. No dependencies.
 // @ts-check
 
-export const DEFAULT_BASE_URL = 'https://api.findort.com';
+export const DEFAULT_BASE_URL = 'https://api.findort.ch';
 /** SDK version, the same as in package.json and in /sdk/<version>/ URLs. */
-export const VERSION = '1.0.1';
+export const VERSION = '1.0.2';
 
 export class FindortError extends Error {
   /** @param {number} status @param {string} code @param {string} message */

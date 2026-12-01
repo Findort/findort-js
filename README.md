@@ -7,17 +7,17 @@
 Geocoding and address autocomplete on OpenStreetMap, with a tiny client and the
 `<findort-search>` Web Component. No dependencies. Works in browsers, Node 18+, Deno and Bun.
 
-> **Deutsch:** Offizielle JavaScript-Library für die [Findort](https://findort.com)-API:
+> **Deutsch:** Offizielle JavaScript-Library für die [Findort](https://findort.ch)-API:
 > Adressen und Orte suchen, Koordinaten auflösen und ein fertiges Suchfeld als Web Component.
-> Die Dokumentation auf Deutsch steht auf [findort.com](https://findort.com).
+> Die Dokumentation auf Deutsch steht auf [findort.ch](https://findort.ch).
 
-You need an API key from [findort.com](https://findort.com): a public key (`pk_…`) for web pages,
+You need an API key from [findort.ch](https://findort.ch): a public key (`pk_…`) for web pages,
 restricted to your domain, or a secret key (`sk_…`) for servers. Never put a secret key in a web page.
 
 ## Web Component (no build step)
 
 ```html
-<script type="module" src="https://api.findort.com/sdk/v1/search.js"></script>
+<script type="module" src="https://api.findort.ch/sdk/v1/search.js"></script>
 
 <findort-search key="pk_…" country="ch" lang="de" name="address"></findort-search>
 
@@ -27,7 +27,7 @@ restricted to your domain, or a secret key (`sk_…`) for servers. Never put a s
 </script>
 ```
 
-`/sdk/v1/…` always serves the newest 1.x. For a fixed version, use `/sdk/1.0.1/search.js`:
+`/sdk/v1/…` always serves the newest 1.x. For a fixed version, use `/sdk/1.0.2/search.js`:
 it never changes, so you can cache it forever and pin it with Subresource Integrity.
 
 **Attributes:** `key`, `base-url`, `lang`, `country`, `types`, `limit`, `near` (`"lat,lon"`),
@@ -66,7 +66,7 @@ With a bundler, the Web Component is `import 'findort/search';`.
 | Option | Default | |
 |---|---|---|
 | `key` | none | `pk_…` in the browser, `sk_…` on servers |
-| `baseUrl` | `https://api.findort.com` | |
+| `baseUrl` | `https://api.findort.ch` | |
 | `lang` | none | language of results: `de`, `fr`, `it`, `en` |
 | `country` | none | `"ch"` or `["ch", "li"]` |
 | `timeout` | `8000` | ms |

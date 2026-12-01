@@ -34,7 +34,7 @@ export interface Place {
 export interface FindortOptions {
   /** pk_… in the browser, sk_… on servers */
   key?: string;
-  /** Default https://api.findort.com */
+  /** Default https://api.findort.ch */
   baseUrl?: string;
   /** Default language for results: de, fr, it, en */
   lang?: string;
