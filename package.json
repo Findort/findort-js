@@ -1,0 +1,57 @@
+{
+  "name": "findort",
+  "version": "1.0.1",
+  "description": "Geocoding and address autocomplete on OpenStreetMap. Tiny client plus <findort-search> Web Component.",
+  "type": "module",
+  "main": "./src/findort.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/findort.js"
+    },
+    "./search": {
+      "types": "./src/search.d.ts",
+      "default": "./src/search.js"
+    }
+  },
+  "files": [
+    "src"
+  ],
+  "sideEffects": [
+    "./src/search.js"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "lint": "eslint . && tsc -p .",
+    "version:check": "node scripts/check-version.mjs"
+  },
+  "keywords": [
+    "geocoding",
+    "autocomplete",
+    "address",
+    "openstreetmap",
+    "web-component",
+    "swiss",
+    "switzerland"
+  ],
+  "homepage": "https://findort.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Findort/findort-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Findort/findort-js/issues"
+  },
+  "author": "Kramer Multimedia Solutions (https://findort.com)",
+  "license": "MIT",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,30 @@
+name: Bug report
+description: Something in the library does not work as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please never paste an API key here (`pk_…` or `sk_…`).
+        Security problems go to **Security → Report a vulnerability**, not to an issue.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: npm version or CDN URL, e.g. `1.0.1` or `/sdk/v1/search.js`
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser, Node, Deno or Bun, with version
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: A short code example, what you expected and what you got.
+    validations:
+      required: true

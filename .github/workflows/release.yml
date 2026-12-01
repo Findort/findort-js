@@ -1,0 +1,56 @@
+# Publishes to npm when a tag v<version> is pushed, e.g. v1.0.2.
+# The tag must match "version" in package.json and VERSION in src/findort.js.
+# Authentication: the secret NPM_TOKEN, or npm trusted publishing (leave NPM_TOKEN unset
+# and add this workflow as trusted publisher on npmjs.com).
+
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: write   # GitHub Release
+      id-token: write   # npm provenance and trusted publishing
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: npm with trusted publishing support
+        run: npm install -g npm@^11.5.1
+      - run: npm ci
+      - name: Version matches the tag
+        run: npm run version:check -- "$GITHUB_REF_NAME"
+      - run: npm run lint
+      - run: npm test
+      - name: Publish
+        run: |
+          # Pre-releases (v1.1.0-beta.1) go to the "next" dist-tag, so "npm install findort" stays stable.
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then tag=next; else tag=latest; fi
+          npm publish --provenance --access public --tag "$tag"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: GitHub Release
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          # The section of this version from CHANGELOG.md as release notes.
+          awk -v v="$version" '$0 ~ "^## \\[" v "\\]" {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "See CHANGELOG.md" > notes.md
+          prerelease=""; [[ "$GITHUB_REF_NAME" == *-* ]] && prerelease="--prerelease"
+          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag $prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
