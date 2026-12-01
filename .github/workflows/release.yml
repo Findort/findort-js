@@ -39,6 +39,10 @@ jobs:
       - run: npm test
       - name: Publish
         run: |
+          version="${GITHUB_REF_NAME#v}"
+          # Already on npm (e.g. 1.0.1, published by hand before trusted publishing could be set up):
+          # nothing to publish, the GitHub Release below still follows.
+          if npm view "findort@$version" version >/dev/null 2>&1; then echo "findort@$version is on npm already"; exit 0; fi
           # Pre-releases (v1.1.0-beta.1) go to the "next" dist-tag, so "npm install findort" stays stable.
           if [[ "$GITHUB_REF_NAME" == *-* ]]; then tag=next; else tag=latest; fi
           npm publish --provenance --access public --tag "$tag"
