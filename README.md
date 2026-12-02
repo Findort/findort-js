@@ -27,7 +27,7 @@ restricted to your domain, or a secret key (`sk_…`) for servers. Never put a s
 </script>
 ```
 
-`/sdk/v1/…` always serves the newest 1.x. For a fixed version, use `/sdk/1.0.2/search.js`:
+`/sdk/v1/…` always serves the newest 1.x. For a fixed version, use `/sdk/1.0.0/search.js`:
 it never changes, so you can cache it forever and pin it with Subresource Integrity.
 
 **Attributes:** `key`, `base-url`, `lang`, `country`, `types`, `limit`, `near` (`"lat,lon"`),

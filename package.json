@@ -1,6 +1,6 @@
 {
   "name": "findort",
-  "version": "1.0.2",
+  "version": "1.0.0",
   "description": "Geocoding and address autocomplete on OpenStreetMap. Tiny client plus <findort-search> Web Component.",
   "type": "module",
   "main": "./src/findort.js",
