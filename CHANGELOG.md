@@ -6,27 +6,18 @@ All notable changes to this package. The format follows
 
 ## [Unreleased]
 
-## [1.0.2] - 2026-12-01
+## [1.0.0] - 2026-12-02
 
-### Fixed
-- The default address of the API is `https://api.findort.ch` (was `https://api.findort.com`, a
-  domain Findort does not use). Links in the docs and package metadata point to findort.ch.
+First release.
 
-## [1.0.1] - 2026-12-01
-
-### Changed
+### Added
+- `Findort` client with `search`, `geocode` and `reverse`, and `autocomplete` for search as you type.
+- `<findort-search>` Web Component (form-associated, themeable with CSS custom properties).
+- Default address of the API: `https://api.findort.ch`.
 - Timeouts are reported as `FindortError` with code `timeout`, network failures as `network_error`.
   Your own `AbortSignal` still rejects with an `AbortError`.
 - The client never follows redirects, so the key cannot travel to another address.
 - `<findort-search>` warns in the console when it gets a secret key (`sk_…`).
 
-## [1.0.0] - 2026-11-30
-
-### Added
-- `Findort` client with `search`, `geocode` and `reverse`, and `autocomplete` for search as you type.
-- `<findort-search>` Web Component (form-associated, themeable with CSS custom properties).
-
-[Unreleased]: https://github.com/Findort/findort-js/compare/v1.0.2...HEAD
-[1.0.2]: https://github.com/Findort/findort-js/releases/tag/v1.0.2
-[1.0.1]: https://github.com/Findort/findort-js/releases/tag/v1.0.1
+[Unreleased]: https://github.com/Findort/findort-js/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/Findort/findort-js/releases/tag/v1.0.0

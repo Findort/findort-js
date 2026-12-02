@@ -11,7 +11,7 @@ body:
     id: version
     attributes:
       label: Version
-      description: npm version or CDN URL, e.g. `1.0.1` or `/sdk/v1/search.js`
+      description: npm version or CDN URL, e.g. `1.0.0` or `/sdk/v1/search.js`
     validations:
       required: true
   - type: input
