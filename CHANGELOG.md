@@ -6,6 +6,8 @@ All notable changes to this package. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-02
+
 ### Added
 - `autocomplete(client, { wait, minLength })`: queries shorter than `minLength` resolve to `[]`
   without a request. A number as second argument still sets `wait`.
@@ -28,5 +30,6 @@ First release.
 - The client never follows redirects, so the key cannot travel to another address.
 - `<findort-search>` warns in the console when it gets a secret key (`sk_…`).
 
-[Unreleased]: https://github.com/Findort/findort-js/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Findort/findort-js/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Findort/findort-js/releases/tag/v1.1.0
 [1.0.0]: https://github.com/Findort/findort-js/releases/tag/v1.0.0

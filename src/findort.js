@@ -3,7 +3,7 @@
 
 export const DEFAULT_BASE_URL = 'https://api.findort.ch';
 /** SDK version, the same as in package.json and in /sdk/<version>/ URLs. */
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 
 export class FindortError extends Error {
   /** @param {number} status @param {string} code @param {string} message */
