@@ -112,7 +112,10 @@ export class FindortSearch extends HTMLElement {
       lang: this.getAttribute('lang') ?? (document.documentElement.lang.slice(0, 2) || undefined),
       country: this.getAttribute('country') ?? undefined,
     });
-    this._search = autocomplete(this._client, Number(this.getAttribute('debounce') ?? 150));
+    this._search = autocomplete(this._client, {
+      wait: Number(this.getAttribute('debounce') ?? 200),
+      minLength: Number(this.getAttribute('min-length') ?? 3),
+    });
     this._sync();
   }
 
@@ -138,7 +141,7 @@ export class FindortSearch extends HTMLElement {
     this._query = q;
     this.selected = null;
     this._sync();
-    if (q.trim().length < Number(this.getAttribute('min-length') ?? 2)) { this._results = []; this._close(); return; }
+    if (q.trim().length < Number(this.getAttribute('min-length') ?? 3)) { this._results = []; this._close(); return; }
     const near = this.getAttribute('near');
     try {
       const results = await this._search(q, {

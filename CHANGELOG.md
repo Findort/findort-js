@@ -6,6 +6,15 @@ All notable changes to this package. The format follows
 
 ## [Unreleased]
 
+### Added
+- `autocomplete(client, { wait, minLength })`: queries shorter than `minLength` resolve to `[]`
+  without a request. A number as second argument still sets `wait`.
+
+### Changed
+- Fewer requests while typing: `autocomplete` and `<findort-search>` now wait 200 ms (was 150)
+  and search from 3 characters (was 1 for `autocomplete`, 2 for `<findort-search>`).
+  Set `debounce` and `min-length` (or `wait` and `minLength`) to keep the old behaviour.
+
 ## [1.0.0] - 2026-12-02
 
 First release.

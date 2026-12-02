@@ -48,6 +48,22 @@ test('autocomplete only resolves the latest query', async () => {
   assert.equal(seen[0].url.searchParams.get('q'), 'Bern');
 });
 
+test('autocomplete skips queries shorter than minLength and keeps a numeric wait', async () => {
+  const seen = [];
+  const o = new Findort({ baseUrl: 'http://api.test', fetch: fake(200, { results: [{ id: 'N1' }] }, seen) });
+  const ac = autocomplete(o, { wait: 10, minLength: 3 });
+  assert.deepEqual(await ac('Be '), []);
+  assert.equal(seen.length, 0);
+  assert.equal((await ac('Ber'))[0].id, 'N1');
+  assert.equal(seen.length, 1);
+
+  const loose = autocomplete(o, { wait: 10, minLength: 1 });
+  assert.equal((await loose('B'))[0].id, 'N1');
+  const numeric = autocomplete(o, 10); // wait only, minLength stays 3
+  assert.deepEqual(await numeric('Be'), []);
+  assert.equal(seen.length, 2);
+});
+
 test('timeout and network errors become FindortError; no redirects; the caller may still abort', async () => {
   const hang = (url, init) => new Promise((_, reject) => init.signal.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError'))));
   const slow = new Findort({ timeout: 20, fetch: hang });

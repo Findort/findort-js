@@ -124,11 +124,14 @@ export class Findort {
 
 /**
  * Wraps a search so only the latest call resolves; older ones are aborted.
- * Use it for "search as you type".
+ * Use it for "search as you type": it waits for a typing pause (`wait`, ms) and
+ * skips queries shorter than `minLength` characters, which resolve to `[]` without
+ * a request. That saves requests and quota and gives better first results.
  * @param {Findort} client
- * @param {number} [wait] debounce in ms
+ * @param {number | import('./index').AutocompleteOptions} [opts] options, or just `wait`
  */
-export function autocomplete(client, wait = 150) {
+export function autocomplete(client, opts = {}) {
+  const { wait = 200, minLength = 3 } = typeof opts === 'number' ? { wait: opts } : opts;
   /** @type {AbortController | null} */
   let ctrl = null;
   /** @type {ReturnType<typeof setTimeout> | undefined} */
@@ -142,7 +145,7 @@ export function autocomplete(client, wait = 150) {
     ctrl?.abort();
     clearTimeout(timer);
     const mine = (ctrl = new AbortController());
-    if (!q.trim()) return Promise.resolve([]);
+    if (q.trim().length < Math.max(1, minLength)) return Promise.resolve([]);
     return new Promise((resolve, reject) => {
       timer = setTimeout(() => {
         client.search(q, { ...options, signal: mine.signal }).then(resolve, (e) => {
