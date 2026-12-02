@@ -31,7 +31,11 @@ restricted to your domain, or a secret key (`sk_…`) for servers. Never put a s
 it never changes, so you can cache it forever and pin it with Subresource Integrity.
 
 **Attributes:** `key`, `base-url`, `lang`, `country`, `types`, `limit`, `near` (`"lat,lon"`),
-`placeholder`, `value`, `name` (form field), `min-length`, `debounce`.
+`placeholder`, `value`, `name` (form field), `min-length` (default 3), `debounce` (ms, default 200).
+
+The field searches only after a short typing pause and from three characters on. That keeps
+the number of requests (and your quota) low and gives better results than one or two letters.
+Lower the values for a snappier feel, for example `min-length="2" debounce="150"`.
 
 **Events:** `findort-select` (`detail.place`), `findort-error` (`detail.error`), `change`.
 The element is form-associated: with a `name`, the chosen label is submitted with the form.
@@ -55,7 +59,8 @@ const places = await findort.search('Zytglogge');           // list of places
 const place = await findort.geocode('Bundesplatz 3, Bern');  // best match or null
 const here = await findort.reverse(46.9465, 7.4443);         // what is at this point
 
-const suggest = autocomplete(findort, 150); // debounced, only the latest call resolves
+// waits for a 200 ms typing pause, needs 3 characters; only the latest call resolves
+const suggest = autocomplete(findort, { wait: 200, minLength: 3 });
 input.addEventListener('input', async () => render(await suggest(input.value)));
 ```
 

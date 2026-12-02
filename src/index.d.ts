@@ -82,7 +82,14 @@ export declare class Findort {
   geocode(q: string, options?: Omit<SearchOptions, 'limit'>): Promise<Place | null>;
 }
 
-/** Debounced search where only the latest call resolves with results. */
-export declare function autocomplete(client: Findort, wait?: number): (q: string, options?: SearchOptions) => Promise<Place[]>;
+export interface AutocompleteOptions {
+  /** Typing pause in ms before a request is sent. Default 200. */
+  wait?: number;
+  /** Queries shorter than this (trimmed) resolve to [] without a request. Default 3. */
+  minLength?: number;
+}
+
+/** Debounced search where only the latest call resolves with results. A number is `wait`. */
+export declare function autocomplete(client: Findort, options?: number | AutocompleteOptions): (q: string, options?: SearchOptions) => Promise<Place[]>;
 
 export default Findort;
